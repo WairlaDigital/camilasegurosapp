@@ -16,7 +16,10 @@ test("shows the contact data and the complaints book on every screen size", asyn
     "mailto:soporte@seguroscamila.pe",
   );
   await expect(footer.getByRole("link", { name: /Ca\. Francisco La Rosa 138/ })).toBeVisible();
-  await expect(footer.getByRole("link", { name: "Libro de reclamaciones" })).toBeVisible();
+  await expect(footer.getByRole("link", { name: "Libro de reclamaciones" })).toHaveAttribute(
+    "href",
+    "https://camilaseguros.pe/libro-de-reclamaciones/",
+  );
 });
 
 test("shows the customer service links on desktop only", async ({ page }, testInfo) => {
@@ -29,7 +32,13 @@ test("shows the customer service links on desktop only", async ({ page }, testIn
     return;
   }
   await expect(heading).toBeVisible();
-  for (const name of ["Términos y Condiciones", "Política de Privacidad", "Anulaciones y Devoluciones"]) {
-    await expect(footer.getByRole("link", { name })).toBeVisible();
+  const legalPage = "https://camilaseguros.pe/terminos-privacidad-y-devoluciones/";
+  const links = [
+    ["Términos y Condiciones", `${legalPage}#terminos`],
+    ["Política de Privacidad", `${legalPage}#privacidad`],
+    ["Anulaciones y Devoluciones", `${legalPage}#devoluciones`],
+  ] as const;
+  for (const [name, href] of links) {
+    await expect(footer.getByRole("link", { name })).toHaveAttribute("href", href);
   }
 });

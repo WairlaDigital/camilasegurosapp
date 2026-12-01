@@ -45,8 +45,8 @@ El backend local ya no simula La Positiva: el `TEMP BYPASS` de `PositivaApiClien
 - [ ] **Respuestas de la FAQ.** Figma solo trae la primera; las otras 5 son textos provisionales en `features/home/content.ts`. Validarlas.
 - [x] **Llave pública de Culqi** de pruebas (`pk_test_…`) en el `.env.local` de la carpeta principal como `NEXT_PUBLIC_CULQI_PUBLIC_KEY` (2026-09-29). Es pública por diseño (va al navegador); la llave secreta vive solo en la API. Falta la de producción (`pk_live_…`) al desplegar. **Camila Seguros tendrá su propia cuenta de Culqi** (decidido 2026-11-05): su llave pública va aquí y su llave secreta en el registro del sitio en la API, y ambas deben ser de esa cuenta. Hasta que la API cobre por sitio, las pruebas usan la cuenta de pruebas de la API.
 - [x] **Logo, tipografía y colores**. Tomados de Figma (Red Hat Display, violeta `#4740de`).
-- [ ] **URLs del sitio**: menú (Seguros, Beneficios, Testimonios, Blog), Contáctanos, seguros del footer, Términos y Condiciones, Política de Privacidad, Anulaciones y Devoluciones y **Libro de reclamaciones** (obligatorio por Indecopi). Hoy son `#` en `lib/site.ts`.
-- [ ] **Textos legales**: URL de la Política de Privacidad y del Consentimiento de datos para usos adicionales.
+- [ ] **URLs del sitio**: menú (Seguros, Beneficios, Testimonios, Blog), Contáctanos y seguros del footer. Hoy son `#` en `lib/site.ts`. Libro de reclamaciones, Términos y Condiciones, Política de Privacidad y Anulaciones y Devoluciones ya enlazan a camilaseguros.pe (2026-12-01, `legal` en `lib/site.ts`).
+- [ ] **Textos legales**: URL del Consentimiento de datos para usos adicionales (el checkbox del formulario del home sigue en `#`). La Política de Privacidad ya enlaza a camilaseguros.pe.
 
 ## Pendiente con La Positiva (Fidel)
 

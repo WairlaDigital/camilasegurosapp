@@ -3,6 +3,16 @@
 
 const address = ["Ca. Francisco La Rosa 138", "Stgo. de Surco, Lima - Perú"] as const;
 
+// Legal pages live on the main site (camilaseguros.pe), not in this app.
+const legalPage = "https://camilaseguros.pe/terminos-privacidad-y-devoluciones/";
+
+export const legal = {
+  complaintsBook: "https://camilaseguros.pe/libro-de-reclamaciones/",
+  terms: `${legalPage}#terminos`,
+  privacy: `${legalPage}#privacidad`,
+  refunds: `${legalPage}#devoluciones`,
+} as const;
+
 export const site = {
   name: "Camila Seguros",
   legalName: "Corporación Camilla S.A.C.",
@@ -13,7 +23,7 @@ export const site = {
     lines: address,
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.join(", "))}`,
   },
-  complaintsBook: "#", // TODO: Libro de reclamaciones
+  complaintsBook: legal.complaintsBook,
 } as const;
 
 export const mainNav = [
@@ -39,8 +49,8 @@ export const footerNav = {
     { label: "Seguro SCTR", href: "#" }, // TODO
   ],
   support: [
-    { label: "Términos y Condiciones", href: "#" }, // TODO
-    { label: "Política de Privacidad", href: "#" }, // TODO
-    { label: "Anulaciones y Devoluciones", href: "#" }, // TODO
+    { label: "Términos y Condiciones", href: legal.terms },
+    { label: "Política de Privacidad", href: legal.privacy },
+    { label: "Anulaciones y Devoluciones", href: legal.refunds },
   ],
 } as const;

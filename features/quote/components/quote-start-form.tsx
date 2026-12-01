@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
+import { legal } from "@/lib/site";
 import { startQuote, type StartQuoteState } from "../actions";
 import { detectCategory, normalizePlate } from "../lib/plate";
 import { USES_BY_CATEGORY, VEHICLE_USES, type DocumentType } from "../lib/vehicle-rules";
@@ -13,7 +14,6 @@ import { EMAIL_MAX_LENGTH, parseStartQuote, type FieldErrors, type StartQuoteFie
 import { CategoryTiles } from "./category-tiles";
 import { DocumentField } from "./document-field";
 
-const PRIVACY_POLICY_HREF = "#"; // TODO: URL pending (PENDIENTES.md)
 const CONSENT_HREF = "#"; // TODO: URL pending (PENDIENTES.md)
 
 // `null` marks a field the user fixed after a server error, so the stale message hides.
@@ -135,7 +135,8 @@ export function QuoteStartForm({ initialPlate }: QuoteStartFormProps) {
 
         <p className="mt-4 text-small font-bold text-ink">
           Al continuar aceptas la{" "}
-          <a href={PRIVACY_POLICY_HREF} className="text-brand-500 underline">
+          {/* New tab: leaving would drop what the person already typed. */}
+          <a href={legal.privacy} target="_blank" rel="noreferrer" className="text-brand-500 underline">
             Política de Privacidad
           </a>
         </p>
